@@ -1,0 +1,59 @@
+# Go - binários, build e cobertura de testes
+/bin/
+/dist/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.txt
+coverage.html
+vendor/
+
+# Segredos, variáveis de ambiente e material criptográfico (NUNCA comitar)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.cer
+*.pfx
+*.p12
+*.jks
+id_rsa*
+id_ed25519*
+vault-init*.json
+unseal*.key
+
+# Certificados gerados localmente no lab (manter apenas scripts de geração)
+lab/certs/*
+!lab/certs/.gitkeep
+
+# Saídas geradas por scans locais
+cbom*.json
+report*.json
+drift*.json
+
+# Agentes Windows / .NET (para o Marco 3)
+agents/windows-ad/**/bin/
+agents/windows-ad/**/obj/
+
+# Docker / Volumes locais / Dados persistentes
+lab/data/
+postgres-data/
+es-data/
+
+# IDEs e editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini
