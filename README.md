@@ -1,6 +1,3 @@
-Aqui tens o `README.md` com a formatação Markdown corrigida e pronto a copiar:
-
-```markdown
 # Runtime CBOM & PQC Auditor
 
 > Ferramenta leve de auditoria criptográfica em tempo real (*Runtime CBOM*) e deteção de *cryptographic drift* para preparação pós-quântica (PQC) em infraestruturas híbridas.
