@@ -1,3 +1,6 @@
+Aqui tens o `README.md` com a formatação Markdown corrigida e pronto a copiar:
+
+```markdown
 # Runtime CBOM & PQC Auditor
 
 > Ferramenta leve de auditoria criptográfica em tempo real (*Runtime CBOM*) e deteção de *cryptographic drift* para preparação pós-quântica (PQC) em infraestruturas híbridas.
@@ -29,7 +32,11 @@ Alvos (TLS / SSH / Hosts)
                                   ▼
                     [ Windmill (Aprovação) + Ansible / PowerShell ]
 
+```
+
 ## Estrutura do Repositório
+
+```text
 .
 ├── cmd/auditor/       # Ponto de entrada da CLI (scan, diff)
 ├── internal/
@@ -43,10 +50,13 @@ Alvos (TLS / SSH / Hosts)
 ├── lab/               # Ambiente Docker Compose com alvos de teste
 └── docs/adr/          # Architecture Decision Records
 
-Início Rápido (Laboratório Local)
+```
 
-(Em desenvolvimento — atualizado no Marco 1)
+## Início Rápido (Laboratório Local)
 
+*(Em desenvolvimento — atualizado no Marco 1)*
+
+```bash
 # 1. Subir os alvos de teste (TLS clássico RSA, TLS híbrido PQC, SSH legado)
 docker compose -f lab/docker-compose.yml up -d
 
@@ -56,17 +66,24 @@ go run ./cmd/auditor scan \
   --policy policies/nist-pqc-baseline.yaml \
   --out cbom.json
 
-Códigos de Saída (CI/CD)
+```
 
-    0 — Todos os alvos cumprem a política definida.
+## Códigos de Saída (CI/CD)
 
-    1 — Detetada pelo menos uma violação crítica na política.
+* `0` — Todos os alvos cumprem a política definida.
+* `1` — Detetada pelo menos uma violação crítica na política.
+* `2` — Erro de configuração, rede ou execução.
 
-    2 — Erro de configuração, rede ou execução.
+## Decisões Arquiteturais
 
-Decisões Arquiteturais
+* **ADR-001:** Adoção de Go para o Motor Central e CycloneDX CBOM como Formato de Saída
 
-    ADR-001: Adoção de Go para o Motor Central e CycloneDX CBOM como Formato de Saída
+## Licença
 
-Licença
 Por definir.
+
+```
+
+O problema principal era o bloco ```` ```text ```` da secção **Arquitetura Planeada**, que não estava fechado e acabava por engolir o resto do documento como texto simples. Aproveitei para envolver a árvore de diretórios em ```` ```text ```` e os comandos em ```` ```bash ````, repor os cabeçalhos `##` em falta (*Início Rápido*, *Códigos de Saída*, *Decisões Arquiteturais* e *Licença*) e converter os itens indentados em listas Markdown com *inline code* para os códigos de saída. Se quiseres, também posso transformar a secção **ADR-001** num link relativo para o ficheiro em `docs/adr/`.
+
+```
